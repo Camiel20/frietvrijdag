@@ -52,6 +52,21 @@ button.plus{flex:none;transition:transform .15s}button.plus.tik{transform:scale(
 .categorie[hidden],.product[hidden],.chips[hidden]{display:none}
 .product{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #f0f2ee}
 .product strong{display:block;font-size:14px}.product .price{display:block;margin:2px 0 0;font-size:13px}.product .price small{color:#889387;font-weight:400}
+.teller{display:inline-block;background:#256d46;color:#fff;border-radius:10px;padding:1px 7px;font-size:12px;margin-right:6px;vertical-align:1px}.teller[hidden]{display:none}
+.product.besteld{background:#f3faf4;border-color:#cfe6d4}
+.keuzepaneel{background:#f6f8f4;border:1px solid #e3eadf;border-radius:12px;padding:12px;margin:6px 0 10px}
+.keuzepaneel fieldset{border:0;padding:0;margin:0 0 10px;min-width:0}
+.keuzepaneel legend{font-size:13px;font-weight:700;color:#3d4d42;margin-bottom:6px;padding:0}.keuzepaneel legend small{font-weight:400;color:#889387}
+label.optie{display:inline-flex;align-items:center;gap:6px;margin:0 6px 6px 0;padding:7px 11px;border:1px solid #dce4d9;border-radius:20px;background:#fff;font-size:13px;font-weight:500;cursor:pointer}
+label.optie input{width:auto;margin:0;accent-color:#256d46}label.optie small{color:#6f7d72}
+label.optie:has(input:checked){background:#e5f5e9;border-color:#79a68a}label.optie:has(input:disabled){opacity:.45;cursor:default}
+.keuzevoet{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid #e3eadf;padding-top:10px}
+.keuzevoet small{display:block}
+.keuzepaneel button:disabled{opacity:.45;cursor:default;filter:none}
+.favkop{margin-top:4px}
+.fav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
+.favtekst{min-width:0;font-size:13px}.favtekst small{display:block;color:#889387;font-size:11px;margin:2px 0}
+.favknop{margin-bottom:6px}
 /* beheer */
 .persoonblok{border-bottom:1px solid #eef1ec;padding-bottom:6px;margin-bottom:4px}.persoonblok .person{border:0;padding-bottom:4px}
 .subregel{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#4c5a50;padding:3px 0 3px 10px}

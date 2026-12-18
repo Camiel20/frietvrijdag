@@ -3,7 +3,8 @@
 Alleen standaardbibliotheek, zodat de GitHub Action niets hoeft te installeren.
 De site heeft geen API, maar zet alle producten als kaartjes in de HTML:
 <h2>Categorie</h2> ... <div data-id="566335" class="product-card-content js-product-card-content">
-met daarin js-product-card-name en js-product-card-price.
+met daarin js-product-card-name en js-product-card-price. De keuzes per product (formaat, smaak,
+extra saus...) staan als JSON in een console.log-regel; zie lees_opties().
 
 Gebruik:  python tools/haal_menu.py [uitvoerbestand]
 Faalt (exit 1) bij te weinig producten; het oude menu blijft dan staan.
@@ -94,6 +95,46 @@ def parse(pagina):
     return [c for c in categorieen if c['producten']]
 
 
+def schoon(s):
+    return re.sub(r'\s+', ' ', s).strip()
+
+
+def lees_opties(pagina, categorieen):
+    """Keuzes per product (formaat, smaak, menu, extra saus...), zoals leesOpties() in docs/js/menu.js.
+
+    De site zet alle producten met hun optiegroepen als één JSON-object in een `console.log({...});`-regel.
+    Zet 'opties' (groep-id's) bij de producten en geeft de groepen terug.
+    """
+    per_product = {}
+    for m in re.finditer(r'console\.log\((\{"[^\n]*\})\);?[ \t\r]*$', pagina, re.M):
+        try:
+            data = json.loads(m.group(1))
+        except ValueError:
+            continue
+        for p in data.values():
+            if isinstance(p, dict) and p.get('id') is not None and isinstance(p.get('option_groups'), list):
+                per_product[str(p['id'])] = p['option_groups']
+    groepen = {}
+    for c in categorieen:
+        for p in c['producten']:
+            ids = []
+            for g in per_product.get(p['id'], []):
+                keuzes = [{'naam': schoon(o['name']['nl']),
+                           'cents': round(float((o.get('pivot') or {}).get('price_supplement') or 0) * 100)}
+                          for o in g.get('options') or []
+                          if o.get('is_visible') != 0 and not o.get('deleted_at') and (o.get('name') or {}).get('nl')]
+                naam = (g.get('name') or {}).get('nl')
+                if not keuzes or not naam:
+                    continue
+                maximum = max(1, min(int(g.get('max_options') or 1), len(keuzes)))
+                minimum = 0 if g.get('has_empty_option') else min(maximum, int(g.get('min_options') or 0))
+                groepen.setdefault(str(g['id']), {'naam': schoon(naam), 'min': minimum, 'max': maximum, 'keuzes': keuzes})
+                ids.append(str(g['id']))
+            if ids:
+                p['opties'] = ids
+    return groepen
+
+
 def voeg_combis_toe(categorieen):
     """Zet de COMBIS als product in hun categorie, met de onderdelen erbij (voor de bon-controle)."""
     op_naam = {}
@@ -121,22 +162,24 @@ def main():
     req = urllib.request.Request(URL, headers={'User-Agent': 'Mozilla/5.0 (compatible; frietvrijdag-menu/1.0)'})
     with urllib.request.urlopen(req, timeout=60) as r:
         pagina = r.read().decode('utf-8', 'replace')
-    categorieen = voeg_combis_toe(parse(pagina))
+    categorieen = parse(pagina)
+    optiegroepen = lees_opties(pagina, categorieen)
+    voeg_combis_toe(categorieen)
     aantal = sum(len(c['producten']) for c in categorieen)
     if aantal < MINIMAAL:
         print(f'Maar {aantal} producten gevonden; menu.json blijft ongewijzigd.', file=sys.stderr)
         return 1
 
-    nieuw = {'bron': URL, 'categorieen': categorieen}
+    nieuw = {'bron': URL, 'categorieen': categorieen, 'optiegroepen': optiegroepen}
     if UIT.exists():
         oud = json.loads(UIT.read_text(encoding='utf-8'))
-        if oud.get('categorieen') == categorieen:
+        if oud.get('categorieen') == categorieen and oud.get('optiegroepen') == optiegroepen:
             print(f'{aantal} producten, niets veranderd.')
             return 0
     nieuw['bijgewerkt'] = datetime.now(timezone.utc).isoformat(timespec='seconds')
     UIT.parent.mkdir(parents=True, exist_ok=True)
     UIT.write_text(json.dumps(nieuw, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    print(f'{aantal} producten in {len(categorieen)} categorieën geschreven naar {UIT}.')
+    print(f'{aantal} producten in {len(categorieen)} categorieën ({len(optiegroepen)} soorten keuzes) geschreven naar {UIT}.')
     return 0
 
 

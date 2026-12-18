@@ -74,6 +74,9 @@ async function firestore() {
     },
     /** Alleen de betaler: {tikkie} en/of {bonTekst, bonTotaal}. */
     zetBetalerVelden(datum, velden) { return fs.updateDoc(d('rondes', datum), velden); },
+    /** Eigen favorieten: [{regels: [{id, naam, keuzes, aantal, opmerking}]}]. */
+    async favorieten(id) { const x = await fs.getDoc(d('favorieten', id)); return x.exists() ? x.data().lijst || [] : []; },
+    bewaarFavorieten(id, lijst) { return fs.setDoc(d('favorieten', id), { lijst, bijgewerkt: fs.serverTimestamp() }); },
 
     // ---- beheer
     gebruiker(cb) { return au.onAuthStateChanged(auth, cb); },
@@ -128,7 +131,7 @@ function demo() {
   const SLEUTEL = 'frietvrijdag-demo-2';
   const st = () => {
     let s; try { s = JSON.parse(localStorage.getItem(SLEUTEL)) || {}; } catch { s = {}; }
-    s.deelnemers ??= {}; s.tokens ??= {}; s.rondes ??= {}; s.bestellingen ??= {};
+    s.deelnemers ??= {}; s.tokens ??= {}; s.rondes ??= {}; s.bestellingen ??= {}; s.favorieten ??= {};
     return s;
   };
   const kijkers = new Set();
@@ -169,6 +172,8 @@ function demo() {
       const s = st(); if (s.rondes[datum].betaler !== ik || id === ik) weiger('alleen de betaler bevestigt');
       best(s, datum)[id].ontvangen = ontvangen; schrijf(s);
     },
+    async favorieten(id) { if (id !== ik) weiger('niet je eigen favorieten'); return st().favorieten[id] || []; },
+    async bewaarFavorieten(id, lijst) { const s = st(); if (id !== ik) weiger('niet je eigen favorieten'); s.favorieten[id] = lijst; schrijf(s); },
     async draai(datum, betaler, door) {
       const s = st(); const r = s.rondes[datum];
       if (r.betaler) weiger('er is al gedraaid');

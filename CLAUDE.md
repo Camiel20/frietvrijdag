@@ -42,3 +42,7 @@ collega's (telefoon) is `docs/uitleg.html`.
 - Engels: bestelpagina via `&l=en` in de link of de knop NL/EN rechtsboven (onthouden per browser);
   teksten staan als `t('nl', 'en')` naast elkaar (`docs/js/taal.js`). Uitleg: `uitleg-en.html`.
   Beheer blijft Nederlands; knop **Bericht EN** geeft het welkomstbericht met Engelse link.
+- Keuzes per product (formaat, smaak, menu, extra saus) komen mee uit de Posthoorn-pagina
+  (`leesOpties` / `lees_opties`); regels hebben dan `keuzes` en de meerprijs in `cents`.
+- Favorieten (18-12-2026): `favorieten/{deelnemer}`, plus "Vorige keer". Hiervoor zijn de regels
+  uitgebreid; zolang Camiel die niet gepubliceerd heeft, blijft de favorietenknop verborgen.

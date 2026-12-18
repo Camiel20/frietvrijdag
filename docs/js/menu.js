@@ -86,6 +86,37 @@ export function parse(pagina) {
   return categorieen.filter((c) => c.producten.length);
 }
 
+/**
+ * Keuzes per product (formaat, smaak, menu, extra saus…). De site zet alle producten met hun
+ * optiegroepen als één JSON-object in een `console.log({...});`-regel. Zet `opties` (groep-id's) bij de
+ * producten en geeft de groepen terug: {id: {naam, min, max, keuzes: [{naam, cents}]}}.
+ * min 0 = mag leeg blijven; max 1 = één keuze. cents = meerprijs. Geen JSON gevonden: geen opties.
+ */
+export function leesOpties(pagina, categorieen) {
+  const perProduct = new Map();
+  for (const m of pagina.matchAll(/console\.log\((\{"[^\n]*\})\);?[ \t\r]*$/gm)) {
+    let data;
+    try { data = JSON.parse(m[1]); } catch { continue; }
+    for (const p of Object.values(data)) if (p?.id != null && Array.isArray(p.option_groups)) perProduct.set(String(p.id), p.option_groups);
+  }
+  const groepen = {};
+  for (const c of categorieen) {
+    for (const p of c.producten) {
+      const ids = [];
+      for (const g of perProduct.get(p.id) || []) {
+        const keuzes = (g.options || []).filter((o) => o.is_visible !== 0 && !o.deleted_at && o.name?.nl)
+          .map((o) => ({ naam: o.name.nl.replace(/\s+/g, ' ').trim(), cents: Math.round(parseFloat(o.pivot?.price_supplement || 0) * 100) || 0 }));
+        if (!keuzes.length || !g.name?.nl) continue;
+        const max = Math.max(1, Math.min(Number(g.max_options) || 1, keuzes.length));
+        groepen[String(g.id)] ??= { naam: g.name.nl.replace(/\s+/g, ' ').trim(), min: g.has_empty_option ? 0 : Math.min(max, Number(g.min_options) || 0), max, keuzes };
+        ids.push(String(g.id));
+      }
+      if (ids.length) p.opties = ids;
+    }
+  }
+  return groepen;
+}
+
 /** Zet de COMBIS als product in hun categorie, met de onderdelen erbij (voor de bon-controle). */
 export function voegCombisToe(categorieen) {
   const opNaam = new Map();
@@ -107,7 +138,9 @@ export function voegCombisToe(categorieen) {
 
 /** Het menu uit de pagina, of null als het er niet betrouwbaar uitziet (te weinig producten). */
 export function menuUitPagina(pagina) {
-  const categorieen = voegCombisToe(parse(pagina));
+  const categorieen = parse(pagina);
+  const optiegroepen = leesOpties(pagina, categorieen);
+  voegCombisToe(categorieen);
   const aantal = categorieen.reduce((s, c) => s + c.producten.length, 0);
-  return aantal < MINIMAAL ? null : { bron: BRON, categorieen };
+  return aantal < MINIMAAL ? null : { bron: BRON, categorieen, optiegroepen };
 }

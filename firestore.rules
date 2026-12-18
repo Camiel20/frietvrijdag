@@ -15,6 +15,7 @@ rules_version = '2';
 //  koppelingen/{uid}                  {token, deelnemer}
 //  rondes/{vrijdag}                   {datum, open, geopendDoor, betaler, gedraaidDoor, gedraaidOp, tikkie, bonTekst, bonTotaal, notities}
 //  rondes/{vrijdag}/bestellingen/{deelnemer}   {regels, bevestigd, betaald, ontvangen, bijgewerkt}
+//  favorieten/{deelnemer}            {lijst, bijgewerkt}             alleen de collega zelf
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -56,6 +57,15 @@ service cloud.firestore {
         && nieuw().token is string
         && exists(/databases/$(database)/documents/tokens/$(nieuw().token))
         && get(/databases/$(database)/documents/tokens/$(nieuw().token)).data.deelnemer == nieuw().deelnemer;
+    }
+
+    // Eigen favoriete bestellingen (hooguit 6), om elke week met één tik opnieuw te bestellen.
+    match /favorieten/{id} {
+      allow get: if isBeheerder() || (isDeelnemer() && id == ik());
+      allow delete: if isBeheerder();
+      allow create, update: if isDeelnemer() && id == ik()
+        && nieuw().keys().hasOnly(['lijst', 'bijgewerkt'])
+        && nieuw().lijst is list && nieuw().lijst.size() <= 6;
     }
 
     match /rondes/{datum} {

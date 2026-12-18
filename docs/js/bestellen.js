@@ -32,6 +32,10 @@ let rad = null, radSleutel = '', radBezig = false, draaiVragen = false, draaiTim
 const teVroegOmTeDraaien = () => Date.now() < draaienVanaf(datum).getTime();
 let bewaarTimer = null, bewaren = Promise.resolve();
 let tikkieVeld = null, bonEl = null, bonOpen = null, overzichtOpen = false, lijstOpen = false;
+let favorieten = null; // null = (nog) niet beschikbaar, bv. als de regels voor favorieten nog niet gepubliceerd zijn
+let vorigeKeer = null; // {datum, regels}: je laatste bestelling van een eerdere vrijdag
+let productMap = null;
+const MAX_FAVORIETEN = 6;
 
 const voornaam = (n) => String(n || '').split(' ')[0];
 const naamVan = (id) => namen.get(id)?.naam || t('iemand', 'someone');
@@ -342,15 +346,109 @@ function deelnemerBlokken() {
 
 // ---------------------------------------------------------------- 2. bestellen
 
-function voegToe(p) {
-  const bestaand = regels.find((r) => r.id === p.id && !r.opmerking);
-  if (bestaand) bestaand.aantal = Math.min(MAX_AANTAL, bestaand.aantal + 1);
-  else if (regels.length >= MAX_REGELS) return alert(t('Dat zijn wel heel veel regels.', 'That’s an awful lot of lines.'));
-  else regels.push({ id: p.id, naam: p.naam, cents: p.cents, ...(p.statiegeld ? { statiegeld: p.statiegeld } : {}), ...(p.delen ? { delen: p.delen } : {}), aantal: 1, opmerking: '' });
+// Keuzes (formaat, smaak, menu, extra saus…) komen van De Posthoorn: menu.optiegroepen, per product p.opties.
+// Een regel bewaart de gekozen keuzes (namen) en heeft ze ook in zijn naam: "Friet mayonaise: Groot".
+const groepenVan = (p) => (p.opties || []).map((g) => menu.optiegroepen?.[g]).filter(Boolean);
+const product = (id) => (productMap ??= new Map(menu.categorieen.flatMap((c) => c.producten).map((p) => [p.id, p]))).get(id);
+
+/** Regel voor product p met deze keuzes (namen, in de volgorde van de groepen), of null als de keuzes niet (meer) kloppen. */
+function maakRegel(p, keuzes = [], aantal = 1, opmerking = '') {
+  const rest = [...keuzes];
+  let extra = 0;
+  for (const g of groepenVan(p)) {
+    let n = 0;
+    for (const k of g.keuzes) {
+      const i = rest.indexOf(k.naam);
+      if (i >= 0) { rest.splice(i, 1); extra += k.cents; n++; }
+    }
+    if (n < g.min || n > g.max) return null;
+  }
+  if (rest.length) return null;
+  return {
+    id: p.id, naam: keuzes.length ? `${p.naam}: ${keuzes.join(', ')}` : p.naam, ...(keuzes.length ? { keuzes } : {}),
+    cents: p.cents + extra, ...(p.statiegeld ? { statiegeld: p.statiegeld } : {}), ...(p.delen ? { delen: p.delen } : {}), aantal, opmerking,
+  };
+}
+
+/** Een bewaarde regel (favoriet, vorige keer) opnieuw opbouwen met de prijzen van nu; null als het product of een keuze weg is. */
+function herbouw(r) {
+  const p = product(r.id);
+  if (!p) return null;
+  // Regels van vóór de keuzes (geen r.keuzes): het formaat was toen altijd het kleinste (de menuprijs).
+  // Andere verplichte keuzes (smaak, menu) raden we niet; dan meldt bestelOpnieuw dat je hem opnieuw kiest.
+  const keuzes = r.keuzes ?? groepenVan(p).filter((g) => /formaat/i.test(g.naam)).flatMap((g) => g.keuzes.slice(0, g.min).map((k) => k.naam));
+  return maakRegel(p, keuzes, Math.max(1, Math.min(MAX_AANTAL, r.aantal || 1)), String(r.opmerking || '').slice(0, 80));
+}
+
+/** Zet een regel in de mand; dezelfde regel zonder opmerking telt op. false als het niet past. */
+function voegRegel(r) {
+  const bestaand = regels.find((x) => x.id === r.id && x.naam === r.naam && !x.opmerking && !r.opmerking);
+  if (bestaand) bestaand.aantal = Math.min(MAX_AANTAL, bestaand.aantal + r.aantal);
+  else if (regels.length >= MAX_REGELS) { alert(t('Dat zijn wel heel veel regels.', 'That’s an awful lot of lines.')); return false; }
+  else regels.push(r);
+  return true;
+}
+
+/** + bij een product: zonder keuzes meteen in de mand, anders eerst het keuzepaneel (keuzes = null). */
+function voegToe(p, keuzes = null) {
+  if (keuzes === null && groepenVan(p).length) return keuzePaneel(p);
+  const r = maakRegel(p, keuzes || []);
+  if (!r || !voegRegel(r)) return;
   mandSectie();
   plan();
   const knop = document.querySelector(`[data-pid="${p.id}"]`);
   if (knop) { knop.classList.add('tik'); setTimeout(() => knop.classList.remove('tik'), 350); }
+}
+
+/** Keuzes kiezen onder het product (formaat, smaak, extra saus…); nog een keer op + klapt het weer dicht. */
+function keuzePaneel(p) {
+  const open = document.querySelector('.keuzepaneel');
+  open?.remove();
+  if (open?.dataset.pid === p.id) return;
+  const groepen = groepenVan(p);
+  const gekozen = groepen.map(() => new Set());
+  const prijs = el('strong', {});
+  const hint = el('small', { class: 'muted' });
+  const knop = el('button', { onclick: () => {
+    const keuzes = groepen.flatMap((g, i) => g.keuzes.filter((k) => gekozen[i].has(k.naam)).map((k) => k.naam));
+    if (!maakRegel(p, keuzes)) return;
+    paneel.remove();
+    voegToe(p, keuzes);
+  } }, t('Toevoegen', 'Add'));
+  const sets = groepen.map((g, i) => {
+    const enkel = g.max === 1;
+    const naam = `keuze-${p.id}-${i}`;
+    const uitleg = enkel ? (g.min ? t('kies er één', 'pick one') : t('mag leeg', 'optional'))
+      : g.min ? t(`kies ${g.min} tot ${g.max}`, `pick ${g.min} to ${g.max}`) : t('optioneel, meer mag', 'optional, pick any');
+    const opties = g.keuzes.map((k) => el('label', { class: 'optie' },
+      el('input', { type: enkel ? 'radio' : 'checkbox', name: naam, value: k.naam, onchange: (e) => {
+        if (enkel) gekozen[i].clear();
+        if (e.target.checked) gekozen[i].add(k.naam); else gekozen[i].delete(k.naam);
+        werkBij();
+      } }),
+      k.naam, k.cents ? el('small', {}, ` +${euro(k.cents)}`) : null));
+    if (enkel && !g.min) {
+      opties.unshift(el('label', { class: 'optie' }, el('input', { type: 'radio', name: naam, checked: true, onchange: () => { gekozen[i].clear(); werkBij(); } }), t('Geen', 'None')));
+    }
+    return el('fieldset', {}, el('legend', {}, g.naam, el('small', {}, ` — ${uitleg}`)), opties);
+  });
+  function werkBij() {
+    const extra = groepen.reduce((s, g, i) => s + g.keuzes.filter((k) => gekozen[i].has(k.naam)).reduce((t2, k) => t2 + k.cents, 0), 0);
+    prijs.textContent = euro(p.cents + extra);
+    const ontbreekt = groepen.filter((g, i) => gekozen[i].size < g.min).map((g) => g.naam.toLowerCase());
+    hint.textContent = ontbreekt.length ? t(`Kies nog: ${ontbreekt.join(', ')}`, `Still to choose: ${ontbreekt.join(', ')}`) : '';
+    knop.disabled = ontbreekt.length > 0;
+    groepen.forEach((g, i) => {
+      if (g.max === 1) return;
+      for (const inp of sets[i].querySelectorAll('input')) inp.disabled = !inp.checked && gekozen[i].size >= g.max;
+    });
+  }
+  const paneel = el('div', { class: 'keuzepaneel', 'data-pid': p.id }, sets,
+    el('div', { class: 'keuzevoet' }, el('div', {}, prijs, hint),
+      el('div', { class: 'inline' }, el('button', { class: 'secondary', onclick: () => paneel.remove() }, t('Annuleren', 'Cancel')), knop)));
+  werkBij();
+  document.querySelector(`.product[data-id="${p.id}"]`)?.after(paneel);
+  paneel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 function mandSectie() {
@@ -384,6 +482,10 @@ function mandSectie() {
       el('strong', { class: 'bedrag' }, euro((r.cents + (r.statiegeld || 0)) * r.aantal))));
   });
   kids.push(el('div', { class: 'sum' }, el('span', {}, t('Jouw totaal', 'Your total')), el('strong', {}, euro(totaalVan(lijst)))));
+  if (favorieten && lijst.length) {
+    kids.push(isFavoriet(lijst) ? el('p', { class: 'muted klein' }, t('★ Deze bestelling staat in je favorieten.', '★ This order is in your favourites.'))
+      : el('button', { class: 'secondary favknop', onclick: (e) => bewaarFavoriet(lijst, e.target) }, t('☆ Bewaar als favoriet', '☆ Save as favourite')));
+  }
   if (lijst.some((r) => r.statiegeld)) kids.push(el('p', { class: 'muted klein' }, t('Inclusief statiegeld op blikjes/flesjes.', 'Including deposit on cans/bottles.')));
   if (bevestigd) {
     kids.push(el('p', { class: 'notice ok' }, t('✓ Je bestelling is bevestigd. Je staat op het rad; meer hoef je nu niet te doen.',
@@ -396,6 +498,20 @@ function mandSectie() {
         'Done choosing? Confirm your order so the others can see you’re done. What you pick is already saved.')));
   }
   mand.replaceChildren(...kids);
+  tellers();
+}
+
+/** Bij elk product in het menu hoeveel je er al in je bestelling hebt (alle keuzes samen). */
+function tellers() {
+  const aantal = new Map();
+  for (const r of regels) aantal.set(r.id, (aantal.get(r.id) || 0) + r.aantal);
+  for (const rij of document.querySelectorAll('.product[data-id]')) {
+    const n = aantal.get(rij.dataset.id) || 0;
+    const teller = rij.querySelector('.teller');
+    teller.hidden = !n;
+    teller.textContent = `${n}×`;
+    rij.classList.toggle('besteld', n > 0);
+  }
 }
 
 function menuSectie() {
@@ -407,17 +523,101 @@ function menuSectie() {
     el('a', { href: '#cat' + i, onclick: (e) => { e.preventDefault(); document.getElementById('cat' + i).scrollIntoView({ behavior: 'smooth' }); } }, c.naam)));
   const lijsten = menu.categorieen.map((c, i) => el('div', { class: 'categorie', id: 'cat' + i },
     el('h3', {}, c.naam),
-    c.producten.map((p) => el('div', { class: 'product', 'data-zoek': (p.naam + ' ' + c.naam).toLowerCase() },
-      el('div', {}, el('strong', {}, p.naam),
-        el('span', { class: 'price' }, euro(p.cents), p.statiegeld ? el('small', {}, ` + ${euro(p.statiegeld)} ${t('statiegeld', 'deposit')}`) : null)),
-      el('button', { class: 'rond plus', 'data-pid': p.id, 'aria-label': t(p.naam + ' toevoegen', 'Add ' + p.naam), onclick: () => voegToe(p) }, '+')))));
+    c.producten.map((p) => {
+      const groepen = groepenVan(p);
+      // Zoeken vindt ook de keuzes: "aardbei" geeft de smoothies én de milkshakes (smaak aardbei).
+      const zoekOp = [p.naam, c.naam, ...groepen.flatMap((g) => g.keuzes.map((k) => k.naam))].join(' ').toLowerCase();
+      return el('div', { class: 'product', 'data-id': p.id, 'data-zoek': zoekOp },
+      el('div', {}, el('strong', {}, el('span', { class: 'teller', hidden: true }), p.naam),
+        el('span', { class: 'price' }, euro(p.cents), p.statiegeld ? el('small', {}, ` + ${euro(p.statiegeld)} ${t('statiegeld', 'deposit')}`) : null),
+        groepen.length ? el('small', {}, t('kies: ', 'choose: ') + groepen.map((g) => g.naam.toLowerCase()).join(', ')) : null),
+      el('button', { class: 'rond plus', 'data-pid': p.id, 'aria-label': t(p.naam + ' toevoegen', 'Add ' + p.naam), onclick: () => voegToe(p) }, '+'));
+    })));
   const bijgewerkt = menu.bijgewerkt ? new Date(menu.bijgewerkt).toLocaleDateString(EN ? 'en-GB' : 'nl-NL', { day: 'numeric', month: 'long' }) : '?';
   sec.replaceChildren(el('section', { class: 'panel' }, el('h2', {}, t('Wat wil je?', 'What would you like?')),
     EN ? el('p', { class: 'muted klein' }, 'The menu is in Dutch, just like on the De Posthoorn website.') : null,
+    el('div', { id: 'favorieten' }),
     zoek, chips, lijsten,
     el('p', { class: 'muted klein' }, menu.live
       ? t('Menu en prijzen live van de website van De Posthoorn.', 'Menu and prices live from the De Posthoorn website.')
       : t(`Menu en prijzen van de website van De Posthoorn, bijgewerkt ${bijgewerkt}.`, `Menu and prices from the De Posthoorn website, updated ${bijgewerkt}.`))));
+  favSectie();
+  tellers();
+}
+
+// ---------------------------------------------------------------- favorieten en vorige keer
+
+/** Wat we van een regel bewaren in een favoriet: genoeg om hem met de prijzen van nu opnieuw op te bouwen. */
+const kaal = (r) => ({ id: r.id, naam: r.naam, ...(r.keuzes ? { keuzes: r.keuzes } : {}), aantal: r.aantal, opmerking: r.opmerking || '' });
+const sleutelVan = (lijst) => lijst.map((r) => `${r.id}|${r.naam}|${r.aantal}|${r.opmerking || ''}`).sort().join('\n');
+const isFavoriet = (lijst) => !!favorieten?.some((f) => sleutelVan(f.regels) === sleutelVan(lijst.map(kaal)));
+const samenvatting = (lijst) => lijst.map((r) => `${r.aantal}× ${r.naam}${r.opmerking ? ` (${r.opmerking})` : ''}`).join(' · ');
+
+async function bewaarFavoriet(lijst, knop) {
+  if (favorieten.length >= MAX_FAVORIETEN) return alert(t(`Je hebt al ${MAX_FAVORIETEN} favorieten. Haal er eerst een weg (✕ bij je favorieten).`,
+    `You already have ${MAX_FAVORIETEN} favourites. Remove one first (✕ next to your favourites).`));
+  if (knop) knop.disabled = true;
+  await zetFavorieten([...favorieten, { regels: lijst.map(kaal) }]);
+}
+
+async function zetFavorieten(nieuw) {
+  try {
+    await opslag.bewaarFavorieten(ik.id, nieuw);
+    favorieten = nieuw;
+  } catch (e) {
+    console.error(e);
+    alert(t('Favorieten bewaren lukte niet. Probeer het later nog eens.', 'Saving favourites didn’t work. Please try again later.'));
+  }
+  favSectie();
+  mandSectie();
+}
+
+/** Een favoriet (of vorige keer) in de mand, met de prijzen van nu. Wat niet meer op het menu staat, wordt gemeld. */
+function bestelOpnieuw(lijst) {
+  const weg = [];
+  for (const r of lijst) {
+    const nieuw = herbouw(r);
+    if (!nieuw) weg.push(r.naam);
+    else if (!voegRegel(nieuw)) break;
+  }
+  mandSectie();
+  plan();
+  if (weg.length) alert(t(`Niet meer op het menu (of de keuzes zijn veranderd): ${weg.join(', ')}. Kies die even opnieuw.`,
+    `No longer on the menu (or its choices changed): ${weg.join(', ')}. Please pick those again.`));
+  document.getElementById('bestelling').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function favSectie() {
+  const sec = document.getElementById('favorieten');
+  if (!sec) return;
+  const blok = (titel, lijst, knoppen) => {
+    const nu = lijst.map(herbouw).filter(Boolean);
+    return el('div', { class: 'fav' },
+      el('div', { class: 'favtekst' }, titel ? el('small', {}, titel) : null, el('span', {}, samenvatting(lijst)),
+        el('small', {}, nu.length ? euro(totaalVan(nu)) : t('staat niet meer op het menu', 'no longer on the menu'))),
+      el('div', { class: 'inline' }, ...knoppen));
+  };
+  const items = (favorieten || []).map((f, i) => blok(null, f.regels, [
+    el('button', { onclick: () => bestelOpnieuw(f.regels) }, t('+ Bestel dit', '+ Add this')),
+    el('button', { class: 'secondary rond', title: t('Favoriet weghalen', 'Remove favourite'), 'aria-label': t('Favoriet weghalen', 'Remove favourite'),
+      onclick: (e) => { e.target.disabled = true; zetFavorieten(favorieten.filter((_, j) => j !== i)); } }, '✕')]));
+  if (vorigeKeer && !isFavoriet(vorigeKeer.regels)) {
+    items.push(blok(t(`Vorige keer (${dag(vorigeKeer.datum)})`, `Last time (${dag(vorigeKeer.datum)})`), vorigeKeer.regels, [
+      el('button', { onclick: () => bestelOpnieuw(vorigeKeer.regels) }, t('+ Bestel dit', '+ Add this')),
+      favorieten ? el('button', { class: 'secondary rond', title: t('Bewaar als favoriet', 'Save as favourite'), 'aria-label': t('Bewaar als favoriet', 'Save as favourite'),
+        onclick: (e) => bewaarFavoriet(vorigeKeer.regels, e.target) }, '☆') : null]));
+  }
+  sec.replaceChildren(...(items.length ? [el('h3', { class: 'favkop' }, t('⭐ Snel bestellen', '⭐ Quick order')), el('div', { class: 'stack' }, items)] : []));
+}
+
+/** Je laatste bestelling van de afgelopen weken (voor "Vorige keer"). */
+async function laadVorigeKeer() {
+  if (datum !== vrijdag) return;
+  for (const dt of vorigeVrijdagen(vrijdag, 6)) {
+    const bs = await opslag.bestellingen(dt).catch(() => []);
+    const m = bs.find((b) => b.id === ik.id);
+    if (regelsVan(m).length) { vorigeKeer = { datum: dt, regels: m.regels.map(kaal) }; return; }
+  }
 }
 
 function filter() {
@@ -514,6 +714,10 @@ async function start() {
   });
   opslag.volgBestellingen(datum, (b) => { bestellingen = b; bestellingenGeladen = true; tekenAlles(); });
   eerderSectie();
+  Promise.all([
+    opslag.favorieten(ik.id).then((f) => { favorieten = Array.isArray(f) ? f : []; }).catch((e) => console.warn('Favorieten niet beschikbaar:', e.message)),
+    laadVorigeKeer(),
+  ]).then(() => { favSectie(); if (mandGeladen) mandSectie(); });
 }
 
 start();

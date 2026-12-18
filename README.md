@@ -113,6 +113,12 @@ dat elke nacht.
   GitHub draait die vaak uren te laat of slaat hem over, daarom is hij alleen nog de reserve.
 - `docs/js/menu.js` en `tools/haal_menu.py` lezen op dezelfde manier (ook de combi's).
   Wijzig je de ene, wijzig dan de andere; `npm test` vergelijkt ze.
+- Keuzes per product (formaat klein/groot, smaak, menu, extra saus) haalt de pagina ook van De
+  Posthoorn: die zet alle producten met hun optiegroepen als JSON in een `console.log({...})`-regel.
+  In het menu: `optiegroepen` ({id: {naam, min, max, keuzes: [{naam, cents}]}}) en per product
+  `opties` (groep-id's). Na de **+** kies je ze in een paneeltje; de regel krijgt `keuzes` en heet dan
+  bv. "Friet mayonaise: Groot, Mayonaise", met de meerprijs erbij. Vindt de lezer die JSON niet
+  meer, dan zijn er gewoon geen keuzes (het menu zelf werkt dan nog).
 
 ## Goed om te weten
 
@@ -121,5 +127,11 @@ dat elke nacht.
 - Verandert de site van De Posthoorn van opbouw, dan valt de pagina terug op `menu.json` en faalt
   de Action (bewust: bij minder dan 50 producten blijft het oude menu staan); je krijgt een mail.
   Haalt De Posthoorn de CORS-header weg, dan valt de pagina ook terug (te zien in de console).
-- Productopties (extra saus, groot/klein) staan niet als keuze in het menu; dat gaat via het
-  opmerkingenveld per regel.
+
+## Favorieten
+
+Collega's kunnen hun bestelling bewaren als favoriet (hooguit 6) en die elke week met één tik
+opnieuw in de mand zetten; ook hun bestelling van *vorige keer* staat erbij. Opgeslagen in
+`favorieten/{deelnemer}` (alleen door de collega zelf te lezen en schrijven, zie `firestore.rules`).
+Bij opnieuw bestellen gelden de prijzen van nu; wat niet meer op het menu staat, wordt gemeld.
+Zolang de regels voor favorieten niet gepubliceerd zijn, verbergt de pagina de favorietenknop.
