@@ -22,11 +22,7 @@
     {
      "id": "738569",
      "naam": "XXL Schnitzel Menu",
-     "cents": 1550,
-     "opties": [
-      "1072438",
-      "1072439"
-     ]
+     "cents": 1550
     }
    ]
   },
@@ -36,141 +32,82 @@
     {
      "id": "566324",
      "naam": "Friet zonder",
-     "cents": 250,
-     "opties": [
-      "1072442",
-      "1072444"
-     ]
+     "cents": 250
     },
     {
      "id": "566335",
      "naam": "Friet mayonaise",
-     "cents": 300,
-     "opties": [
-      "1072442",
-      "1072444"
-     ]
+     "cents": 300
     },
     {
      "id": "566336",
      "naam": "Friet ketchup",
-     "cents": 300,
-     "opties": [
-      "1072442",
-      "1072444"
-     ]
+     "cents": 300
     },
     {
      "id": "566337",
      "naam": "Friet curry",
-     "cents": 300,
-     "opties": [
-      "1072442",
-      "1072444"
-     ]
+     "cents": 300
     },
     {
      "id": "566338",
      "naam": "Friet speciaal",
-     "cents": 340,
-     "opties": [
-      "1072442",
-      "1072444"
-     ]
+     "cents": 340
     },
     {
      "id": "566339",
      "naam": "Friet satésaus",
-     "cents": 355,
-     "opties": [
-      "1072442",
-      "1072444"
-     ]
+     "cents": 355
     },
     {
      "id": "566340",
      "naam": "Friet oorlog",
-     "cents": 395,
-     "opties": [
-      "1072442",
-      "1072444"
-     ]
+     "cents": 395
     },
     {
      "id": "566341",
      "naam": "Friet stoofvlees",
-     "cents": 425,
-     "opties": [
-      "1072442",
-      "1072444"
-     ]
+     "cents": 425
     },
     {
      "id": "566342",
      "naam": "Friet joppiesaus",
-     "cents": 335,
-     "opties": [
-      "1072442",
-      "1072444"
-     ]
+     "cents": 335
     },
     {
      "id": "566343",
      "naam": "Friet babi pangang",
-     "cents": 595,
-     "opties": [
-      "1072442",
-      "1072444"
-     ]
+     "cents": 595
     },
     {
      "id": "566344",
      "naam": "Friet curry en mayonaise",
-     "cents": 335,
-     "opties": [
-      "1072442",
-      "1072444"
-     ]
+     "cents": 335
     },
     {
      "id": "566345",
      "naam": "Gezinszak friet 2 personen",
-     "cents": 450,
-     "opties": [
-      "1823950"
-     ]
+     "cents": 450
     },
     {
      "id": "566346",
      "naam": "Gezinszak friet 3 personen",
-     "cents": 675,
-     "opties": [
-      "1823950"
-     ]
+     "cents": 675
     },
     {
      "id": "566347",
      "naam": "Gezinszak friet 4 personen",
-     "cents": 900,
-     "opties": [
-      "1823951"
-     ]
+     "cents": 900
     },
     {
      "id": "566348",
      "naam": "Gezinszak friet 5 personen",
-     "cents": 1125,
-     "opties": [
-      "1823951"
-     ]
+     "cents": 1125
     },
     {
      "id": "566349",
      "naam": "Gezinszak friet 6 personen",
-     "cents": 1350,
-     "opties": [
-      "1823951"
-     ]
+     "cents": 1350
     }
    ]
   },
@@ -180,58 +117,37 @@
     {
      "id": "731649",
      "naam": "Waterfiets Mayo",
-     "cents": 695,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 695
     },
     {
      "id": "731651",
      "naam": "Waterfiets Speciaal",
-     "cents": 725,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 725
     },
     {
      "id": "731653",
      "naam": "Waterfiets Sate",
-     "cents": 725,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 725
     },
     {
      "id": "731655",
      "naam": "Waterfiets Oorlog",
-     "cents": 745,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 745
     },
     {
      "id": "731656",
      "naam": "Waterfiets Stoofvlees",
-     "cents": 795,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 795
     },
     {
      "id": "731657",
      "naam": "Waterfiets Joppie",
-     "cents": 725,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 725
     },
     {
      "id": "731658",
      "naam": "Waterfiets Pangang",
-     "cents": 945,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 945
     }
    ]
   },
@@ -241,106 +157,67 @@
     {
      "id": "566350",
      "naam": "Supertje zonder",
-     "cents": 450,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 450
     },
     {
      "id": "566351",
      "naam": "Supertje mayonaise",
-     "cents": 500,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 500
     },
     {
      "id": "566352",
      "naam": "Supertje ketchup",
-     "cents": 500,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 500
     },
     {
      "id": "566353",
      "naam": "Supertje curry",
-     "cents": 500,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 500
     },
     {
      "id": "566354",
      "naam": "Supertje curry en mayonaise",
-     "cents": 520,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 520
     },
     {
      "id": "566355",
      "naam": "Supertje speciaal",
-     "cents": 530,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 530
     },
     {
      "id": "566356",
      "naam": "Supertje joppiesaus",
-     "cents": 530,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 530
     },
     {
      "id": "566357",
      "naam": "Supertje satésaus",
-     "cents": 530,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 530
     },
     {
      "id": "566358",
      "naam": "Supertje oorlog",
-     "cents": 550,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 550
     },
     {
      "id": "566359",
      "naam": "Supertje stoofvlees",
-     "cents": 600,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 600
     },
     {
      "id": "683412",
      "naam": "Waterfiets speciaal",
-     "cents": 725,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 725
     },
     {
      "id": "683413",
      "naam": "Waterfiets Oorlog",
-     "cents": 745,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 745
     },
     {
      "id": "683414",
      "naam": "Waterfiets Mayo",
-     "cents": 695,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 695
     }
    ]
   },
@@ -385,410 +262,257 @@
     {
      "id": "566360",
      "naam": "Frikandel",
-     "cents": 230,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 230
     },
     {
      "id": "566361",
      "naam": "Frikandel mayonaise",
-     "cents": 265,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 265
     },
     {
      "id": "566362",
      "naam": "Frikandel curry",
-     "cents": 265,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 265
     },
     {
      "id": "566363",
      "naam": "Frikandel speciaal",
-     "cents": 300,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 300
     },
     {
      "id": "566372",
      "naam": "Frikandel satésaus",
-     "cents": 300,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 300
     },
     {
      "id": "566373",
      "naam": "Vleeskroket",
-     "cents": 230,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 230
     },
     {
      "id": "566374",
      "naam": "Goulashkroket",
-     "cents": 270,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 270
     },
     {
      "id": "566375",
      "naam": "Bourgondische kroket",
-     "cents": 270,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 270
     },
     {
      "id": "566376",
      "naam": "Satékroket",
-     "cents": 270,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 270
     },
     {
      "id": "566377",
      "naam": "Bitterballen 6 stuks",
-     "cents": 295,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 295
     },
     {
      "id": "566378",
      "naam": "Kipcorn",
-     "cents": 250,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 250
     },
     {
      "id": "566379",
      "naam": "Kipfingers 6 stuks",
-     "cents": 300,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 300
     },
     {
      "id": "566380",
      "naam": "Kipnuggets 6 stuks",
-     "cents": 300,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 300
     },
     {
      "id": "566381",
      "naam": "Bamiblok",
-     "cents": 250,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 250
     },
     {
      "id": "566382",
      "naam": "Bamischijf oriëntal",
-     "cents": 275,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 275
     },
     {
      "id": "566383",
      "naam": "Nasischijf",
-     "cents": 250,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 250
     },
     {
      "id": "566384",
      "naam": "Gehaktstaaf",
-     "cents": 275,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 275
     },
     {
      "id": "566385",
      "naam": "Gehaktbal uit eigen keuken",
-     "cents": 375,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 375
     },
     {
      "id": "566386",
      "naam": "Hamburger",
-     "cents": 300,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 300
     },
     {
      "id": "566387",
      "naam": "Kaassoufflé",
-     "cents": 250,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 250
     },
     {
      "id": "566388",
      "naam": "Mini kaassoufflé 5 stuks",
-     "cents": 275,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 275
     },
     {
      "id": "566390",
      "naam": "Knakworst",
-     "cents": 260,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 260
     },
     {
      "id": "566391",
      "naam": "Lihanboutje",
-     "cents": 260,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 260
     },
     {
      "id": "566392",
      "naam": "Mexicano",
-     "cents": 300,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 300
     },
     {
      "id": "566393",
      "naam": "Braadworst",
-     "cents": 275,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 275
     },
     {
      "id": "566394",
      "naam": "Loempia",
-     "cents": 385,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 385
     },
     {
      "id": "566395",
      "naam": "Loempia speciaal",
-     "cents": 590,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 590
     },
     {
      "id": "566396",
      "naam": "Loempia Posthoorn",
-     "cents": 575,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 575
     },
     {
      "id": "566397",
      "naam": "Sitostick",
-     "cents": 300,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 300
     },
     {
      "id": "566398",
      "naam": "Berenklauw",
-     "cents": 310,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 310
     },
     {
      "id": "566400",
      "naam": "Viandel",
-     "cents": 260,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 260
     },
     {
      "id": "566401",
      "naam": "Smulrol",
-     "cents": 275,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 275
     },
     {
      "id": "566402",
      "naam": "Frikandel XXL 250 gram",
-     "cents": 400,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 400
     },
     {
      "id": "566403",
      "naam": "Frikandel XXL 250 gram speciaal",
-     "cents": 480,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 480
     },
     {
      "id": "566404",
      "naam": "Schnitzel",
-     "cents": 800,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 800
     },
     {
      "id": "566406",
      "naam": "Shoarmarol",
-     "cents": 275,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 275
     },
     {
      "id": "566411",
      "naam": "Ragouzi",
-     "cents": 250,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 250
     },
     {
      "id": "566412",
      "naam": "Satérol",
-     "cents": 275,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 275
     },
     {
      "id": "726696",
      "naam": "Mozzarellasoufflé",
-     "cents": 250,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 250
     },
     {
      "id": "570214",
      "naam": "Loempidel",
-     "cents": 290,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 290
     },
     {
      "id": "570213",
      "naam": "mozzarella soufflé",
-     "cents": 250,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 250
     },
     {
      "id": "578103",
      "naam": "Groente kroket",
-     "cents": 260,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 260
     },
     {
      "id": "578104",
      "naam": "Hete donder",
-     "cents": 300,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 300
     },
     {
      "id": "644420",
      "naam": "XXL Viandel",
-     "cents": 335,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 335
     },
     {
      "id": "644421",
      "naam": "XXL Viandel speciaal",
-     "cents": 460,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 460
     },
     {
      "id": "683415",
      "naam": "Shoarmarol Royaal",
-     "cents": 450,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 450
     },
     {
      "id": "731662",
      "naam": "Biefstuk met champignon en ui",
-     "cents": 1200,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 1200
     },
     {
      "id": "688765",
      "naam": "Portie Spareribs",
-     "cents": 1200,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 1200
     },
     {
      "id": "566405",
      "naam": "Portie saté",
-     "cents": 900,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 900
     },
     {
      "id": "694111",
      "naam": "Viandel speciaal",
-     "cents": 385,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 385
     },
     {
      "id": "706440",
      "naam": "Crizly",
-     "cents": 310,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 310
     }
    ]
   },
@@ -998,70 +722,43 @@
     {
      "id": "566426",
      "naam": "Schnitzel menu XXL (250gr)",
-     "cents": 1750,
-     "opties": [
-      "1072438",
-      "1072439"
-     ]
+     "cents": 1750
     },
     {
      "id": "566427",
      "naam": "Varkenshaasmenu",
-     "cents": 1950,
-     "opties": [
-      "1072438",
-      "1072439"
-     ]
+     "cents": 1950
     },
     {
      "id": "566428",
      "naam": "Spareribs menu",
-     "cents": 2150,
-     "opties": [
-      "1072439"
-     ]
+     "cents": 2150
     },
     {
      "id": "566429",
      "naam": "Biefstuk menu kogelbiefstuk",
-     "cents": 2150,
-     "opties": [
-      "1072439"
-     ]
+     "cents": 2150
     },
     {
      "id": "566430",
      "naam": "Saté menu varkenshaas",
-     "cents": 1850,
-     "opties": [
-      "1072439"
-     ]
+     "cents": 1850
     },
     {
      "id": "566431",
      "naam": "Mixed Grill Spies",
-     "cents": 1850,
-     "opties": [
-      "1072439"
-     ]
+     "cents": 1850
     },
     {
      "id": "566432",
      "naam": "Kindermenu box",
      "cents": 695,
-     "statiegeld": 15,
-     "opties": [
-      "1072441",
-      "1824570"
-     ]
+     "statiegeld": 15
     },
     {
      "id": "566725",
      "naam": "Zalmfilet menu",
-     "cents": 2195,
-     "opties": [
-      "1072439"
-     ]
+     "cents": 2195
     }
    ]
   },
@@ -1071,34 +768,22 @@
     {
      "id": "566433",
      "naam": "Blazing Luke",
-     "cents": 825,
-     "opties": [
-      "1726105"
-     ]
+     "cents": 825
     },
     {
      "id": "566434",
      "naam": "Tucker Joe",
-     "cents": 825,
-     "opties": [
-      "1726105"
-     ]
+     "cents": 825
     },
     {
      "id": "566435",
      "naam": "Black Jack",
-     "cents": 825,
-     "opties": [
-      "1726105"
-     ]
+     "cents": 825
     },
     {
      "id": "566436",
      "naam": "Wild Bill",
-     "cents": 825,
-     "opties": [
-      "1726105"
-     ]
+     "cents": 825
     },
     {
      "id": "703525",
@@ -1113,34 +798,22 @@
     {
      "id": "703527",
      "naam": "TruffelBurger (Truffelmayo)",
-     "cents": 895,
-     "opties": [
-      "1726105"
-     ]
+     "cents": 895
     },
     {
      "id": "703528",
      "naam": "Creamy Bacon Burger",
-     "cents": 895,
-     "opties": [
-      "1726105"
-     ]
+     "cents": 895
     },
     {
      "id": "705789",
      "naam": "Boeren Burger",
-     "cents": 895,
-     "opties": [
-      "1726105"
-     ]
+     "cents": 895
     },
     {
      "id": "720883",
      "naam": "Egg-Bacon Burger",
-     "cents": 895,
-     "opties": [
-      "1726105"
-     ]
+     "cents": 895
     }
    ]
   },
@@ -1150,58 +823,37 @@
     {
      "id": "731617",
      "naam": "Brie-BaconBurger",
-     "cents": 895,
-     "opties": [
-      "1726105"
-     ]
+     "cents": 895
     },
     {
      "id": "731618",
      "naam": "BoerenBurger",
-     "cents": 895,
-     "opties": [
-      "1726105"
-     ]
+     "cents": 895
     },
     {
      "id": "731619",
      "naam": "Creamy-Bacon Burger",
-     "cents": 895,
-     "opties": [
-      "1726105"
-     ]
+     "cents": 895
     },
     {
      "id": "731620",
      "naam": "TruffelBurger",
-     "cents": 895,
-     "opties": [
-      "1726105"
-     ]
+     "cents": 895
     },
     {
      "id": "731621",
      "naam": "VlamBurger",
-     "cents": 895,
-     "opties": [
-      "1726105"
-     ]
+     "cents": 895
     },
     {
      "id": "731622",
      "naam": "Egg-Bacon Burger",
-     "cents": 895,
-     "opties": [
-      "1726105"
-     ]
+     "cents": 895
     },
     {
      "id": "731623",
      "naam": "Posthoorn DE-LUXE",
-     "cents": 1495,
-     "opties": [
-      "1726105"
-     ]
+     "cents": 1495
     }
    ]
   },
@@ -1241,34 +893,22 @@
     {
      "id": "631264",
      "naam": "Frikandel Glutenvrij",
-     "cents": 275,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 275
     },
     {
      "id": "631265",
      "naam": "Bamischijf Glutenvrij",
-     "cents": 275,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 275
     },
     {
      "id": "631266",
      "naam": "Kroket Glutenvrij",
-     "cents": 275,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 275
     },
     {
      "id": "644425",
      "naam": "Knakworst",
-     "cents": 260,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 260
     }
    ]
   },
@@ -1278,90 +918,57 @@
     {
      "id": "566413",
      "naam": "Broodje kroket",
-     "cents": 300,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 300
     },
     {
      "id": "566414",
      "naam": "Broodje frikandel",
-     "cents": 300,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 300
     },
     {
      "id": "566415",
      "naam": "Broodje hamburger",
-     "cents": 400,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 400
     },
     {
      "id": "566416",
      "naam": "Broodje hamburger speciaal",
-     "cents": 475,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 475
     },
     {
      "id": "566417",
      "naam": "Broodje hamburger satésaus",
-     "cents": 460,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 460
     },
     {
      "id": "566418",
      "naam": "Broodje cheeseburger",
-     "cents": 475,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 475
     },
     {
      "id": "731661",
      "naam": "Broodje KipBurger",
-     "cents": 475,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 475
     },
     {
      "id": "566419",
      "naam": "Broodje kaas",
-     "cents": 275,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 275
     },
     {
      "id": "566420",
      "naam": "Broodje ham",
-     "cents": 275,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 275
     },
     {
      "id": "566424",
      "naam": "Broodje knakworst",
-     "cents": 335,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 335
     },
     {
      "id": "624388",
      "naam": "Broodje Bal",
-     "cents": 650,
-     "opties": [
-      "1072444"
-     ]
+     "cents": 650
     },
     {
      "id": "669328",
@@ -1410,65 +1017,37 @@
     {
      "id": "566421",
      "naam": "Broodje eiersalade",
-     "cents": 600,
-     "opties": [
-      "1072444",
-      "1826009"
-     ]
+     "cents": 600
     },
     {
      "id": "566422",
      "naam": "Broodje Tonijnsalade",
-     "cents": 650,
-     "opties": [
-      "1072444",
-      "1826009"
-     ]
+     "cents": 650
     },
     {
      "id": "624386",
      "naam": "Broodje Zalm",
-     "cents": 725,
-     "opties": [
-      "1072444",
-      "1826009"
-     ]
+     "cents": 725
     },
     {
      "id": "624387",
      "naam": "Broodje Carpaccio",
-     "cents": 725,
-     "opties": [
-      "1072444",
-      "1826009"
-     ]
+     "cents": 725
     },
     {
      "id": "626313",
      "naam": "Broodje pittige kip salade",
-     "cents": 600,
-     "opties": [
-      "1072444",
-      "1826009"
-     ]
+     "cents": 600
     },
     {
      "id": "626317",
      "naam": "Broodje Posthoorn",
-     "cents": 650,
-     "opties": [
-      "1072444",
-      "1826009"
-     ]
+     "cents": 650
     },
     {
      "id": "644423",
      "naam": "Broodje Pulled Pork",
-     "cents": 725,
-     "opties": [
-      "1072444",
-      "1826009"
-     ]
+     "cents": 725
     },
     {
      "id": "709530",
@@ -1478,26 +1057,17 @@
     {
      "id": "731660",
      "naam": "Broodje Gezond",
-     "cents": 600,
-     "opties": [
-      "1826009"
-     ]
+     "cents": 600
     },
     {
      "id": "732399",
      "naam": "Broodje Bal",
-     "cents": 650,
-     "opties": [
-      "1826009"
-     ]
+     "cents": 650
     },
     {
      "id": "732400",
      "naam": "Broodje Brie",
-     "cents": 695,
-     "opties": [
-      "1826009"
-     ]
+     "cents": 695
     }
    ]
   },
@@ -1512,18 +1082,12 @@
     {
      "id": "566457",
      "naam": "Curry",
-     "cents": 130,
-     "opties": [
-      "1072445"
-     ]
+     "cents": 130
     },
     {
      "id": "566458",
      "naam": "Ketchup",
-     "cents": 130,
-     "opties": [
-      "1072445"
-     ]
+     "cents": 130
     },
     {
      "id": "726692",
@@ -1538,10 +1102,7 @@
     {
      "id": "566459",
      "naam": "Chilisaus",
-     "cents": 130,
-     "opties": [
-      "1072445"
-     ]
+     "cents": 130
     },
     {
      "id": "726697",
@@ -1551,26 +1112,17 @@
     {
      "id": "566460",
      "naam": "Joppiesaus",
-     "cents": 180,
-     "opties": [
-      "1072446"
-     ]
+     "cents": 180
     },
     {
      "id": "566468",
      "naam": "Stoofvlees saus",
-     "cents": 230,
-     "opties": [
-      "1072448"
-     ]
+     "cents": 230
     },
     {
      "id": "566464",
      "naam": "Satésaus",
-     "cents": 195,
-     "opties": [
-      "1072447"
-     ]
+     "cents": 195
     },
     {
      "id": "726693",
@@ -1580,10 +1132,7 @@
     {
      "id": "566453",
      "naam": "Fritessaus",
-     "cents": 130,
-     "opties": [
-      "1072445"
-     ]
+     "cents": 130
     },
     {
      "id": "720885",
@@ -1822,26 +1371,17 @@
     {
      "id": "566450",
      "naam": "Milkshake klein",
-     "cents": 275,
-     "opties": [
-      "1072449"
-     ]
+     "cents": 275
     },
     {
      "id": "566451",
      "naam": "Milkshake middel",
-     "cents": 325,
-     "opties": [
-      "1072449"
-     ]
+     "cents": 325
     },
     {
      "id": "566452",
      "naam": "Milkshake groot",
-     "cents": 375,
-     "opties": [
-      "1072449"
-     ]
+     "cents": 375
     },
     {
      "id": "692451",
@@ -1916,360 +1456,6 @@
    ]
   }
  ],
- "optiegroepen": {
-  "1072438": {
-   "naam": "Saus",
-   "min": 0,
-   "max": 1,
-   "keuzes": [
-    {
-     "naam": "Zigeunersaus",
-     "cents": 0
-    },
-    {
-     "naam": "Jagersaus",
-     "cents": 0
-    },
-    {
-     "naam": "Champignonsaus",
-     "cents": 0
-    },
-    {
-     "naam": "Peperroomsaus",
-     "cents": 0
-    }
-   ]
-  },
-  "1072439": {
-   "naam": "Bijgerecht",
-   "min": 1,
-   "max": 1,
-   "keuzes": [
-    {
-     "naam": "Frietjes",
-     "cents": 0
-    },
-    {
-     "naam": "Aardappeltjes",
-     "cents": 0
-    }
-   ]
-  },
-  "1072442": {
-   "naam": "Formaat",
-   "min": 1,
-   "max": 1,
-   "keuzes": [
-    {
-     "naam": "Klein",
-     "cents": 0
-    },
-    {
-     "naam": "Groot",
-     "cents": 100
-    }
-   ]
-  },
-  "1072444": {
-   "naam": "Extra saus",
-   "min": 0,
-   "max": 14,
-   "keuzes": [
-    {
-     "naam": "Fritessaus",
-     "cents": 55
-    },
-    {
-     "naam": "Mayonaise",
-     "cents": 55
-    },
-    {
-     "naam": "Curry",
-     "cents": 55
-    },
-    {
-     "naam": "Ketchup",
-     "cents": 55
-    },
-    {
-     "naam": "Extra uien",
-     "cents": 55
-    },
-    {
-     "naam": "Mosterd",
-     "cents": 55
-    },
-    {
-     "naam": "Chilisaus",
-     "cents": 55
-    },
-    {
-     "naam": "Speciaal",
-     "cents": 125
-    },
-    {
-     "naam": "Curry/Mayonaise",
-     "cents": 110
-    },
-    {
-     "naam": "Oorlog",
-     "cents": 160
-    },
-    {
-     "naam": "Joppiesaus",
-     "cents": 85
-    },
-    {
-     "naam": "Stoofvlees saus",
-     "cents": 200
-    },
-    {
-     "naam": "Satésaus",
-     "cents": 110
-    },
-    {
-     "naam": "Knoflooksaus",
-     "cents": 95
-    }
-   ]
-  },
-  "1823950": {
-   "naam": "Saus keuze 2&3 pers",
-   "min": 1,
-   "max": 5,
-   "keuzes": [
-    {
-     "naam": "Mayonaise",
-     "cents": 210
-    },
-    {
-     "naam": "Curry",
-     "cents": 210
-    },
-    {
-     "naam": "Joppie",
-     "cents": 310
-    },
-    {
-     "naam": "Stoofvlees",
-     "cents": 310
-    },
-    {
-     "naam": "Satésaus",
-     "cents": 310
-    }
-   ]
-  },
-  "1823951": {
-   "naam": "Saus keuze 4,5 & 6 pers",
-   "min": 1,
-   "max": 5,
-   "keuzes": [
-    {
-     "naam": "Mayonaise",
-     "cents": 315
-    },
-    {
-     "naam": "Curry",
-     "cents": 315
-    },
-    {
-     "naam": "Joppie",
-     "cents": 415
-    },
-    {
-     "naam": "Stoofvlees",
-     "cents": 515
-    },
-    {
-     "naam": "Satésaus",
-     "cents": 490
-    }
-   ]
-  },
-  "1072441": {
-   "naam": "Snack keuze",
-   "min": 1,
-   "max": 1,
-   "keuzes": [
-    {
-     "naam": "Frikandel",
-     "cents": 0
-    },
-    {
-     "naam": "Kroket",
-     "cents": 0
-    },
-    {
-     "naam": "Kipnuggets",
-     "cents": 0
-    },
-    {
-     "naam": "Kipfingers",
-     "cents": 0
-    }
-   ]
-  },
-  "1824570": {
-   "naam": "Kindermenu KEUZE",
-   "min": 1,
-   "max": 4,
-   "keuzes": [
-    {
-     "naam": "Mayo",
-     "cents": 0
-    },
-    {
-     "naam": "Curry",
-     "cents": 0
-    },
-    {
-     "naam": "Ketchup",
-     "cents": 0
-    },
-    {
-     "naam": "Appelmoes",
-     "cents": 0
-    }
-   ]
-  },
-  "1726105": {
-   "naam": "Menu",
-   "min": 1,
-   "max": 1,
-   "keuzes": [
-    {
-     "naam": "Zonder menu",
-     "cents": 0
-    },
-    {
-     "naam": "Met menu (salade, groente en friet)",
-     "cents": 700
-    }
-   ]
-  },
-  "1826009": {
-   "naam": "Broodkeuze",
-   "min": 1,
-   "max": 3,
-   "keuzes": [
-    {
-     "naam": "Wit (Hard)",
-     "cents": 0
-    },
-    {
-     "naam": "Bruin (Hard)",
-     "cents": 0
-    },
-    {
-     "naam": "Wit (Zacht)",
-     "cents": 0
-    }
-   ]
-  },
-  "1072445": {
-   "naam": "Formaat",
-   "min": 1,
-   "max": 1,
-   "keuzes": [
-    {
-     "naam": "Klein",
-     "cents": 0
-    },
-    {
-     "naam": "Middel",
-     "cents": 75
-    },
-    {
-     "naam": "Groot",
-     "cents": 175
-    }
-   ]
-  },
-  "1072446": {
-   "naam": "Formaat",
-   "min": 1,
-   "max": 1,
-   "keuzes": [
-    {
-     "naam": "Klein",
-     "cents": 0
-    },
-    {
-     "naam": "Middel",
-     "cents": 75
-    },
-    {
-     "naam": "Groot",
-     "cents": 225
-    }
-   ]
-  },
-  "1072448": {
-   "naam": "Formaat",
-   "min": 1,
-   "max": 1,
-   "keuzes": [
-    {
-     "naam": "Klein",
-     "cents": 0
-    },
-    {
-     "naam": "Middel",
-     "cents": 75
-    },
-    {
-     "naam": "Groot",
-     "cents": 275
-    }
-   ]
-  },
-  "1072447": {
-   "naam": "Formaat",
-   "min": 1,
-   "max": 1,
-   "keuzes": [
-    {
-     "naam": "Klein",
-     "cents": 0
-    },
-    {
-     "naam": "Middel",
-     "cents": 110
-    },
-    {
-     "naam": "Groot",
-     "cents": 285
-    }
-   ]
-  },
-  "1072449": {
-   "naam": "Smaak",
-   "min": 1,
-   "max": 1,
-   "keuzes": [
-    {
-     "naam": "Banaan",
-     "cents": 0
-    },
-    {
-     "naam": "Vanille",
-     "cents": 0
-    },
-    {
-     "naam": "Aardbei",
-     "cents": 0
-    },
-    {
-     "naam": "Kers",
-     "cents": 0
-    },
-    {
-     "naam": "Chocolade",
-     "cents": 0
-    }
-   ]
-  }
- },
- "bijgewerkt": "2026-12-18T11:54:27+00:00"
+ "optiegroepen": {},
+ "bijgewerkt": "2026-12-22T10:11:06+00:00"
 }
